@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/task.dart';
+import '../models/category.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;
@@ -19,6 +20,10 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final category = DefaultCategories.all
+        .where((c) => c.name == task.category)
+        .toList();
+    final matchedCategory = category.isEmpty ? null : category.first;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -86,10 +91,19 @@ class TaskCard extends StatelessWidget {
                             ],
                           ),
                         if (task.dueDate != null) const SizedBox(width: 12),
-                        const Icon(
-                          Icons.label_outline,
-                          size: 14,
-                        ),
+                        matchedCategory != null
+                            ? Icon(
+                                IconData(
+                                  matchedCategory.iconCodePoint,
+                                  fontFamily: 'MaterialIcons',
+                                ),
+                                size: 14,
+                                color: Color(matchedCategory.colorValue),
+                              )
+                            : const Icon(
+                                Icons.label_outline,
+                                size: 14,
+                              ),
                         const SizedBox(width: 4),
                         Text(
                           task.category,

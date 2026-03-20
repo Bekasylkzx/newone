@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/task.dart';
+import '../models/category.dart';
 import '../viewmodels/task_view_model.dart';
 import 'task_form_view.dart';
 
@@ -27,6 +28,10 @@ class TaskDetailView extends StatelessWidget {
         }
 
         final theme = Theme.of(context);
+        final matchedCategory = DefaultCategories.all
+            .where((c) => c.name == task.category)
+            .toList();
+        final category = matchedCategory.isEmpty ? null : matchedCategory.first;
 
         return Scaffold(
           appBar: AppBar(
@@ -84,7 +89,16 @@ class TaskDetailView extends StatelessWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      const Icon(Icons.label_outline, size: 18),
+                      category != null
+                          ? Icon(
+                              IconData(
+                                category.iconCodePoint,
+                                fontFamily: 'MaterialIcons',
+                              ),
+                              size: 18,
+                              color: Color(category.colorValue),
+                            )
+                          : const Icon(Icons.label_outline, size: 18),
                       const SizedBox(width: 8),
                       Text(
                         task.category,
