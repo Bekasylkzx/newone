@@ -12,5 +12,4 @@ TaskFlow is a Flutter mobile application for organizing tasks with fast search, 
 - Statistics screen (completed, pending, completion rate)
 - Local persistence for tasks and user settings
 
-## Internship Report
-See `INTERNSHIP_REPORT.md` for the full internship write-up.
+
